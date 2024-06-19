@@ -26,9 +26,10 @@
 package org.java_websocket.exceptions;
 
 
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import org.junit.jupiter.api.Test;
 
 /**
  * JUnit Test for the InvalidDataException class
@@ -39,18 +40,56 @@ public class InvalidDataExceptionTest {
   public void testConstructor() {
     InvalidDataException invalidDataException = new InvalidDataException(42);
     assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
+    assertNull(invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be null by default");
     invalidDataException = new InvalidDataException(42, "Message");
     assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
-    assertEquals( "Message",
+    assertEquals("Message",
         invalidDataException.getMessage(), "The message has to be the argument");
+    assertNull(invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be null by default");
     Exception e = new Exception();
     invalidDataException = new InvalidDataException(42, "Message", e);
-    assertEquals( 42, invalidDataException.getCloseCode(), "The close code has to be the argument");
-    assertEquals( "Message",
+    assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
+    assertEquals("Message",
         invalidDataException.getMessage(), "The message has to be the argument");
     assertEquals(e, invalidDataException.getCause(), "The throwable has to be the argument");
+    assertNull(invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be null by default");
     invalidDataException = new InvalidDataException(42, e);
     assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
     assertEquals(e, invalidDataException.getCause(), "The throwable has to be the argument");
+    assertNull(invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be null by default");
+  }
+
+  @Test
+  public void testConstructorWithHttpErrorCode() {
+    InvalidDataException invalidDataException = new InvalidDataException(42, 401);
+    assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
+    assertEquals(Integer.valueOf(401), invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be the argument");
+
+    invalidDataException = new InvalidDataException(42, "Message", 403);
+    assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
+    assertEquals("Message",
+        invalidDataException.getMessage(), "The message has to be the argument");
+    assertEquals(Integer.valueOf(403), invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be the argument");
+
+    Exception e = new Exception();
+    invalidDataException = new InvalidDataException(42, e, 429);
+    assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
+    assertEquals(e, invalidDataException.getCause(), "The throwable has to be the argument");
+    assertEquals(Integer.valueOf(429), invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be the argument");
+
+    invalidDataException = new InvalidDataException(42, "Message", e, 503);
+    assertEquals(42, invalidDataException.getCloseCode(), "The close code has to be the argument");
+    assertEquals("Message",
+        invalidDataException.getMessage(), "The message has to be the argument");
+    assertEquals(e, invalidDataException.getCause(), "The throwable has to be the argument");
+    assertEquals(Integer.valueOf(503), invalidDataException.getHttpErrorCode(),
+        "The HTTP error code has to be the argument");
   }
 }

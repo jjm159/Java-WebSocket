@@ -41,12 +41,33 @@ public class InvalidDataException extends Exception {
   private final int closecode;
 
   /**
+   * attribute which HTTP error status code will be returned on handshake rejection, or null to use
+   * the default (404)
+   *
+   * @since 1.6.1
+   */
+  private final Integer httpErrorCode;
+
+  /**
    * constructor for a InvalidDataException
    *
    * @param closecode the closecode which will be returned
    */
   public InvalidDataException(int closecode) {
     this.closecode = closecode;
+    this.httpErrorCode = null;
+  }
+
+  /**
+   * constructor for a InvalidDataException
+   *
+   * @param closecode     the closecode which will be returned
+   * @param httpErrorCode the HTTP error status code which will be returned
+   * @since 1.6.1
+   */
+  public InvalidDataException(int closecode, int httpErrorCode) {
+    this.closecode = closecode;
+    this.httpErrorCode = httpErrorCode;
   }
 
   /**
@@ -58,6 +79,21 @@ public class InvalidDataException extends Exception {
   public InvalidDataException(int closecode, String s) {
     super(s);
     this.closecode = closecode;
+    this.httpErrorCode = null;
+  }
+
+  /**
+   * constructor for a InvalidDataException.
+   *
+   * @param closecode     the closecode which will be returned.
+   * @param s             the detail message.
+   * @param httpErrorCode the HTTP error status code which will be returned.
+   * @since 1.6.1
+   */
+  public InvalidDataException(int closecode, String s, int httpErrorCode) {
+    super(s);
+    this.closecode = closecode;
+    this.httpErrorCode = httpErrorCode;
   }
 
   /**
@@ -69,6 +105,21 @@ public class InvalidDataException extends Exception {
   public InvalidDataException(int closecode, Throwable t) {
     super(t);
     this.closecode = closecode;
+    this.httpErrorCode = null;
+  }
+
+  /**
+   * constructor for a InvalidDataException.
+   *
+   * @param closecode     the closecode which will be returned.
+   * @param t             the throwable causing this exception.
+   * @param httpErrorCode the HTTP error status code which will be returned.
+   * @since 1.6.1
+   */
+  public InvalidDataException(int closecode, Throwable t, int httpErrorCode) {
+    super(t);
+    this.closecode = closecode;
+    this.httpErrorCode = httpErrorCode;
   }
 
   /**
@@ -81,6 +132,22 @@ public class InvalidDataException extends Exception {
   public InvalidDataException(int closecode, String s, Throwable t) {
     super(s, t);
     this.closecode = closecode;
+    this.httpErrorCode = null;
+  }
+
+  /**
+   * constructor for a InvalidDataException.
+   *
+   * @param closecode     the closecode which will be returned.
+   * @param s             the detail message.
+   * @param t             the throwable causing this exception.
+   * @param httpErrorCode the HTTP error status code which will be returned.
+   * @since 1.6.1
+   */
+  public InvalidDataException(int closecode, String s, Throwable t, int httpErrorCode) {
+    super(s, t);
+    this.closecode = closecode;
+    this.httpErrorCode = httpErrorCode;
   }
 
   /**
@@ -90,6 +157,16 @@ public class InvalidDataException extends Exception {
    */
   public int getCloseCode() {
     return closecode;
+  }
+
+  /**
+   * Getter httpErrorCode
+   *
+   * @return the HTTP error status code, or null if not explicitly set
+   * @since 1.6.1
+   */
+  public Integer getHttpErrorCode() {
+    return httpErrorCode;
   }
 
 }
