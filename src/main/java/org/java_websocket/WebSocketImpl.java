@@ -44,6 +44,7 @@ import org.java_websocket.enums.HandshakeState;
 import org.java_websocket.enums.Opcode;
 import org.java_websocket.enums.ReadyState;
 import org.java_websocket.enums.Role;
+import org.java_websocket.exceptions.HandshakeRejectionException;
 import org.java_websocket.exceptions.IncompleteHandshakeException;
 import org.java_websocket.exceptions.InvalidDataException;
 import org.java_websocket.exceptions.InvalidHandshakeException;
@@ -424,8 +425,11 @@ public class WebSocketImpl implements WebSocket {
    * @param exception the InvalidDataException causing this problem
    */
   private void closeConnectionDueToWrongHandshake(InvalidDataException exception) {
-    Integer httpErrorCode = exception.getHttpErrorCode();
-    write(generateHttpResponseDueToError(httpErrorCode != null ? httpErrorCode : 404));
+    int httpErrorCode = 404;
+    if (exception instanceof HandshakeRejectionException) {
+      httpErrorCode = ((HandshakeRejectionException) exception).getHttpErrorCode();
+    }
+    write(generateHttpResponseDueToError(httpErrorCode));
     flushAndClose(exception.getCloseCode(), exception.getMessage(), false);
   }
 

@@ -46,6 +46,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.java_websocket.WebSocket;
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.drafts.Draft;
+import org.java_websocket.exceptions.HandshakeRejectionException;
 import org.java_websocket.exceptions.InvalidDataException;
 import org.java_websocket.framing.CloseFrame;
 import org.java_websocket.handshake.ClientHandshake;
@@ -121,14 +122,14 @@ public class Issue1423Test {
         if ("/default".equals(path)) {
           throw new InvalidDataException(CloseFrame.PROTOCOL_ERROR, "default rejection");
         } else if ("/401".equals(path)) {
-          throw new InvalidDataException(CloseFrame.POLICY_VALIDATION,
+          throw new HandshakeRejectionException(CloseFrame.POLICY_VALIDATION,
               "secret\r\nX-Injected: true\u00e9", 401);
         } else if ("/403".equals(path)) {
-          throw new InvalidDataException(CloseFrame.POLICY_VALIDATION, "forbidden", 403);
+          throw new HandshakeRejectionException(CloseFrame.POLICY_VALIDATION, "forbidden", 403);
         } else if ("/418".equals(path)) {
-          throw new InvalidDataException(CloseFrame.POLICY_VALIDATION, "teapot", 418);
+          throw new HandshakeRejectionException(CloseFrame.POLICY_VALIDATION, "teapot", 418);
         } else if ("/invalid-code".equals(path)) {
-          throw new InvalidDataException(CloseFrame.PROTOCOL_ERROR, "bad code",
+          throw new HandshakeRejectionException(CloseFrame.PROTOCOL_ERROR, "bad code",
               CloseFrame.PROTOCOL_ERROR);
         } else if ("/runtime".equals(path)) {
           throw new RuntimeException("internal\r\nsecret");
